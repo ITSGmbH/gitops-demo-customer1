@@ -1,0 +1,19 @@
+# Argo CD application for the demo, applied once in the customer cluster
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/ITSGmbH/gitops-demo-customer1
+    targetRevision: main
+    path: demo
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo
+  syncPolicy:
+    automated:
+      prune: true      # remove what is deleted in git
+      selfHeal: true   # undo manual changes in the cluster

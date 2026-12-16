@@ -1,0 +1,25 @@
+# PostgreSQL with three instances (cloudnative-pg), one volume per instance
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: demo
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: demo-db
+  namespace: demo
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"   # database before the app
+spec:
+  instances: 3
+  storage:
+    size: 2Gi   # default storageclass kubevirt-customer-standard
+  affinity:
+    enablePodAntiAffinity: true
+    topologyKey: kubernetes.io/hostname
+    podAntiAffinityType: required   # each instance on its own worker
+  bootstrap:
+    initdb:
+      database: miniflux
+      owner: miniflux   # credentials in secret demo-db-app
