@@ -18,4 +18,4 @@ kubectl -n demo create secret generic miniflux-admin --from-literal=username=adm
 kubectl apply -f argocd/application-demo.yaml
 ```
 
-Miniflux startet mit einem Replikat (Datenbankmigration, Admin-Benutzer). Danach wird `replicas` per Commit auf 3 erhöht.
+Miniflux startet beim ersten Mal mit einem Replikat (Datenbankmigration, Admin-Benutzer). Danach wird `replicas` per Commit auf 3 erhöht, Argo CD übernimmt die Änderung ohne Eingriff im Cluster.

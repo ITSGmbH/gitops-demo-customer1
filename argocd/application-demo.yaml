@@ -8,7 +8,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/ITSGmbH/gitops-demo-customer1
-    targetRevision: main
+    targetRevision: master
     path: demo
   destination:
     server: https://kubernetes.default.svc

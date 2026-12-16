@@ -1,6 +1,6 @@
 # Demo app miniflux (rss reader), stateless, data in demo-db
 # secret miniflux-admin is created by hand, not stored in git
-# start with replicas 1 (migrations, admin user), then scale to 3 by commit
+# first start with replicas 1 (migrations, admin user), then 3 by commit
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -9,7 +9,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "1"
 spec:
-  replicas: 1
+  replicas: 3
   selector:
     matchLabels:
       app: miniflux
